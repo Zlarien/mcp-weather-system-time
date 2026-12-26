@@ -1,87 +1,59 @@
 # MCP Weather & System Time Server
 
-[Français 🇫🇷](./README.fr.md)
+A small Python [MCP](https://modelcontextprotocol.io) server that gives an AI assistant the weather of a city and the time on your computer.
 
-A simple Python Model Context Protocol (MCP) server exposing 3 tools for AI assistants:
+```console
+$ python -c "import server; print(server.get_system_time()['iso8601'])"
+2026-12-25T19:34:13.661912+01:00
+```
 
-| Tool | Description |
-|---|---|
-| `get_current_weather` | Current weather for a city (temperature, wind, humidity, visibility) |
-| `get_forecast` | Forecast up to 5 days in 3-hour slots |
-| `get_system_time` | Local system date/time and timezone info from your PC |
+[Version française](README.fr.md)
 
-## Requirements
+🇫🇷 Un petit serveur MCP en Python qui donne à un assistant IA la météo d'une ville et l'heure de votre ordinateur.
 
-- Python 3.11+
-- A free [OpenWeatherMap API key](https://openweathermap.org/api)
+## Try it
 
-## Installation
+Python 3.12 on Windows; on Linux or macOS use `.venv/bin/python`.
 
 ```bash
-# 1) Go to project folder
-cd meteo
-
-# 2) Create virtual environment
+git clone https://github.com/Zlarien/mcp-weather-system-time.git && cd mcp-weather-system-time
 python -m venv .venv
-.venv\Scripts\activate   # Windows
-# source .venv/bin/activate  # Linux/macOS
-
-# 3) Install dependencies
-pip install -r requirements.txt
-
-# 4) Configure environment variable
-copy .env.example .env
-# Then edit .env and replace your_api_key_here
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -c "import server; print(server.get_system_time()['iso8601'])"
 ```
 
-## Run MCP server
+The clock tool needs no key. The two weather tools need a free [OpenWeatherMap key](https://openweathermap.org/api).
 
-```bash
-python server.py
-```
-
-The server runs over stdio (default), which is the expected mode for most MCP clients.
-
-## Connect from an MCP client
-
-Use this in your MCP client config (Claude Desktop / Cursor / OpenCode, etc.):
+## Connect an MCP client
 
 ```json
 {
   "mcpServers": {
     "weather-time": {
-      "command": "python",
-      "args": ["C:\\Users\\MZayim\\Desktop\\Projet\\ia GENERAL\\meteo\\server.py"],
-      "env": {
-        "OPENWEATHERMAP_API_KEY": "your_api_key_here"
-      }
+      "command": "C:\\path\\to\\mcp-weather-system-time\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\path\\to\\mcp-weather-system-time\\server.py"],
+      "env": { "OPENWEATHERMAP_API_KEY": "your_api_key_here" }
     }
   }
 }
 ```
 
-> Update the absolute path to `server.py` for your machine.
+## How it works
 
-## Example prompts
+One file, [server.py](server.py), over stdio, with three tools:
 
-- “What’s the weather in Paris?” → `get_current_weather(city="Paris")`
-- “Give me a 3-day forecast for Lyon” → `get_forecast(city="Lyon", days=3)`
-- “What time is it on this PC?” → `get_system_time()`
+| Tool | Returns |
+|---|---|
+| `get_current_weather(city)` | Temperature, wind, humidity, visibility |
+| `get_forecast(city, days)` | Up to 5 days in 3-hour slots |
+| `get_system_time()` | Local date, time, time zone, plus the system version and the computer's name |
 
-## Security notes
+## Tests
 
-- Do **not** commit your `.env` file.
-- Use `.env.example` as template only.
-- Rotate any token/secret that was ever pasted in chat, logs, or screenshots.
+No automated tests. An MCP client listed the three tools and got the time back; without a key, the weather tool answers that the key is not set.
 
-## Project structure
+## Limits
 
-```text
-meteo/
-├── server.py
-├── requirements.txt
-├── .env.example
-├── .gitignore
-├── README.md
-└── README.fr.md
-```
+- The server is written for mcp 1.x: `requirements.txt` stops below 2.
+- Weather answers are in French and in metric units, set in the code.
+- Real weather calls were not checked for this page.
