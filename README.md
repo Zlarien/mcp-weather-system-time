@@ -16,10 +16,11 @@ $ python -c "import server; print(server.get_system_time()['iso8601'])"
 Python 3.12 on Windows; on Linux or macOS use `.venv/bin/python`.
 
 ```bash
-git clone https://github.com/Zlarien/mcp-weather-system-time.git && cd mcp-weather-system-time
+git clone https://github.com/Zlarien/mcp-weather-system-time.git
+cd mcp-weather-system-time
 python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -c "import server; print(server.get_system_time()['iso8601'])"
+.venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/python -c "import server; print(server.get_system_time()['iso8601'])"
 ```
 
 The clock tool needs no key. The two weather tools need a free [OpenWeatherMap key](https://openweathermap.org/api).

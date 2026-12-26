@@ -9,10 +9,11 @@ Un petit serveur [MCP](https://modelcontextprotocol.io) en Python : il donne à 
 Python 3.12 sous Windows ; sous Linux ou macOS, remplacez par `.venv/bin/python`.
 
 ```bash
-git clone https://github.com/Zlarien/mcp-weather-system-time.git && cd mcp-weather-system-time
+git clone https://github.com/Zlarien/mcp-weather-system-time.git
+cd mcp-weather-system-time
 python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -c "import server; print(server.get_system_time()['iso8601'])"
+.venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/python -c "import server; print(server.get_system_time()['iso8601'])"
 ```
 
 L'heure ne demande aucune clé. Les deux outils météo demandent une [clé OpenWeatherMap](https://openweathermap.org/api) gratuite. La configuration à coller dans un client MCP est dans la [page anglaise](README.md#connect-an-mcp-client).
